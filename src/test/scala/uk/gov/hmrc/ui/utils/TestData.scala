@@ -21,6 +21,7 @@ object TestData {
   val firstFi                      = "First FI"
   val fourthFi                     = "Fourth FI"
   val fifthFi                      = "Fifth FI"
+  val thirdFi                      = "Third FI"
   val reportingYear                = "2025"
   val sponsorName                  = "Fatca Sponsor"
   val sponsorGiin                  = "98096B.00000.LE.350"

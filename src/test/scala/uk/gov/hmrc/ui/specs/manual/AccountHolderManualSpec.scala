@@ -18,6 +18,8 @@ package uk.gov.hmrc.ui.specs.manual
 
 import uk.gov.hmrc.ui.pages.*
 import uk.gov.hmrc.ui.pages.manual.*
+import uk.gov.hmrc.ui.pages.manual.ManualSendAReportIndexPage.StatusType.*
+import uk.gov.hmrc.ui.pages.manual.account.{AccountAccountsPage, AccountRemoveAccountPage}
 import uk.gov.hmrc.ui.pages.manual.accountholder.*
 import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.*
@@ -37,14 +39,32 @@ class AccountHolderManualSpec extends BaseSpec with ManualJourneyHelper {
       selectTheSuitableFI("FirstFI")
       navigateToTaskList("CRS")
 
-      When("They open the Account holders task from the task list")
-      AccountHolderAccountPage.clickAccountHolders()
+      When("They complete the accounts section")
+      ManualSendAReportIndexPage.clickAccounts()
+      AccountHolderJourneyHelper.completeAccountByNumberCrs()
+      AccountHolderJourneyHelper.completeAccountsSection(TestData.firstFi)
 
-      Then("They are on the accounts held by this account holder page with no accounts")
+      When("They are on task list page check the status of Account and Account holders")
+      ManualSendAReportIndexPage.checkStatus(AccountsStatus, "Completed")
+      ManualSendAReportIndexPage.checkStatus(AccountHoldersStatus, "Incomplete")
+
+      Then("They open the Account holders task from the task list")
+      ManualSendAReportIndexPage.clickAccountHolders()
+
+      Then("They are on the accounts held by this account holder page with one accounts")
       AccountHolderAccountPage.checkPage()
 
       When("They click the add an account link")
       AccountHolderAccountPage.clickAddAnAccountLink()
+
+      And("They remove the existing account")
+      AccountAccountsPage.removeAccount("GB33BUKB20201555555555")
+
+      When("They select yes to remove this account")
+      AccountRemoveAccountPage.selectYesAndContinue()
+
+      Then("They will see the Account removed banner")
+      AccountAccountsPage.notificationBanner()
 
       And("They click the Add an account button")
       AccountHolderAccountPage.clickAddAnAccountButton()
@@ -156,28 +176,34 @@ class AccountHolderManualSpec extends BaseSpec with ManualJourneyHelper {
       selectTheSuitableFI("FourthFI")
       navigateToTaskList("FATCA")
 
-      When("They open the Account holders task from the task list")
-      AccountHolderAccountPage.clickAccountHolders()
+      When("They are on send a report page check the sections and their status")
+      ManualSendAReportIndexPage.checkStatus(ReportingFiDetailsStatus, "Incomplete")
+      ManualSendAReportIndexPage.checkStatus(SponsorDetailsStatus, "Incomplete")
+      ManualSendAReportIndexPage.checkStatus(FilerCategoryStatus, "Cannot start yet")
+      ManualSendAReportIndexPage.checkStatus(AccountsStatus, "Incomplete")
+      ManualSendAReportIndexPage.checkStatus(AccountHoldersStatus, "Cannot start yet")
+      ManualSendAReportIndexPage.checkStatus(CpSoStatus, "Cannot start yet")
 
-      Then("They are on the accounts held by this account holder page with no accounts")
-      AccountHolderAccountPage.checkPage()
-
-      When("They click the add an account link")
-      AccountHolderAccountPage.clickAddAnAccountLink()
-
-      And("They click the Add an account button")
-      AccountHolderAccountPage.clickAddAnAccountButton()
+      When("They open the Account task from the task list")
+      ManualSendAReportIndexPage.clickAccounts()
 
       And("They complete the accounts journey (identifier route) from the have number page")
       AccountHolderJourneyHelper.completeAccountByIdentifierFatca()
+      AccountHolderJourneyHelper.completeAccountsSection(TestData.fourthFi)
+
+      Then("The Account holders links becomes active on task list and the status updated")
+      ManualSendAReportIndexPage.checkStatus(AccountsStatus, "Completed")
+      ManualSendAReportIndexPage.checkStatus(AccountHoldersStatus, "Incomplete")
 
       /** TODO: after the account journey the user lands on /manual/accounts, which asks "Do you need to add another
         * account?". Select No and continue from there. Until that page is built, No goes to the Under construction
         * page. For now the scenario goes back to the task list and opens Account holders instead.
         */
 
-      And("They open Account holders and select the account")
-      AccountHolderJourneyHelper.openAccountHoldersAndSelectFirstAccount()
+      When("They open Account holders and select the account")
+      ManualSendAReportIndexPage.clickAccountHolders()
+      AccountHolderAccountPage.checkAccountsListed()
+      AccountHolderAccountPage.selectFirstAccountAndContinue()
 
       Then("They are on the individual or organisation page")
       AccountHolderIndividualOrOrganisationPage.checkPage()
@@ -309,28 +335,22 @@ class AccountHolderManualSpec extends BaseSpec with ManualJourneyHelper {
       selectTheSuitableFI("FourthFI")
       navigateToTaskList("FATCA")
 
-      When("They open the Account holders task from the task list")
-      AccountHolderAccountPage.clickAccountHolders()
+      When("They open the Account task from the task list")
+      ManualSendAReportIndexPage.clickAccounts()
 
-      Then("They are on the accounts held by this account holder page with no accounts")
-      AccountHolderAccountPage.checkPage()
+      Then("They complete the accounts journey (identifier route) from the have number page")
+      AccountHolderJourneyHelper.completeAccountByIdentifierFatca()
+      AccountHolderJourneyHelper.completeAccountsSection(TestData.fourthFi)
 
-      When("They click the add an account link")
-      AccountHolderAccountPage.clickAddAnAccountLink()
-
-      And("They click the Add an account button")
-      AccountHolderAccountPage.clickAddAnAccountButton()
-
-      And("They complete the accounts journey (number route) from the have number page")
-      AccountHolderJourneyHelper.completeAccountByNumberFatca()
+      When("They open Account holders and select the account")
+      ManualSendAReportIndexPage.clickAccountHolders()
+      AccountHolderAccountPage.checkAccountsListed()
+      AccountHolderAccountPage.selectFirstAccountAndContinue()
 
       /** TODO: after the account journey the user lands on /manual/accounts, which asks "Do you need to add another
         * account?". Select No and continue from there. Until that page is built, No goes to the Under construction
         * page. For now the scenario goes back to the task list and opens Account holders instead.
         */
-
-      And("They open Account holders and select the account")
-      AccountHolderJourneyHelper.openAccountHoldersAndSelectFirstAccount()
 
       Then("They are on the individual or organisation page")
       AccountHolderIndividualOrOrganisationPage.checkPage()
@@ -441,28 +461,20 @@ class AccountHolderManualSpec extends BaseSpec with ManualJourneyHelper {
       selectTheSuitableFI("ThirdFI")
       navigateToTaskList("CRS")
 
-      When("They open the Account holders task from the task list")
-      AccountHolderAccountPage.clickAccountHolders()
-
-      Then("They are on the accounts held by this account holder page with no accounts")
-      AccountHolderAccountPage.checkPage()
-
-      When("They click the add an account link")
-      AccountHolderAccountPage.clickAddAnAccountLink()
-
-      And("They click the Add an account button")
-      AccountHolderAccountPage.clickAddAnAccountButton()
-
-      And("They complete the accounts journey (Debt or equity, identifier route) from the have number page")
+      When("They complete the accounts journey (Debt or equity, identifier route) from the have number page")
+      ManualSendAReportIndexPage.clickAccounts()
       AccountHolderJourneyHelper.completeAccountByDebtOrEquityIdentifierCrs()
+      AccountHolderJourneyHelper.completeAccountsSection(TestData.thirdFi)
+
+      And("They open Account holders and select the account")
+      ManualSendAReportIndexPage.clickAccountHolders()
+      AccountHolderAccountPage.checkAccountsListed()
+      AccountHolderAccountPage.selectFirstAccountAndContinue()
 
       /** TODO: after the account journey the user lands on /manual/accounts, which asks "Do you need to add another
         * account?". Select No and continue from there. Until that page is built, No goes to the Under construction
         * page. For now the scenario goes back to the task list and opens Account holders instead.
         */
-
-      And("They open Account holders and select the account")
-      AccountHolderJourneyHelper.openAccountHoldersAndSelectFirstAccount()
 
       Then("They are on the individual or organisation page")
       AccountHolderIndividualOrOrganisationPage.checkPage()
@@ -576,10 +588,10 @@ class AccountHolderManualSpec extends BaseSpec with ManualJourneyHelper {
       AccountHoldersSectionCompletedPage.selectYesAndContinue()
 
       Then("They will navigate back to send a report page with Account holders as Complete")
-      ManualSendAReportIndexPage.checkPage()
+      ManualSendAReportIndexPage.checkStatus(AccountHoldersStatus, "Completed")
     }
 
-    Scenario(
+    /*Scenario(
       "Account Holder - Account Holders link with no accounts shows the accounts held page - CRS",
       ManualSubmissionTests,
       SoloTests
@@ -594,9 +606,9 @@ class AccountHolderManualSpec extends BaseSpec with ManualJourneyHelper {
 
       Then("They see the accounts held page with only the back to send a report link")
       AccountHolderAccountPage.checkNoAccountsState("CRS")
-    }
+    }*/
 
-    Scenario(
+    /* Scenario(
       "Account Holder - back to send a report link returns to the task list when no accounts - FATCA",
       ManualSubmissionTests,
       SoloTests
@@ -614,7 +626,7 @@ class AccountHolderManualSpec extends BaseSpec with ManualJourneyHelper {
 
       When("They select the back to send a report link")
       AccountHolderAccountPage.clickBackToSendAReport()
-    }
+    }*/
 
     Scenario(
       "Account Holder - one account without an account holder shows the missing account text, Incomplete tag and back link - CRS",

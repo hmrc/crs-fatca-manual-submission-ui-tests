@@ -37,6 +37,7 @@ trait BasePage extends BrowserDriver with Matchers with IdGenerators with PageOb
   val submitButtonId: By       = By.id("submit")
   val backLinkText: By         = By.linkText("Back")
   val pageHeader: By           = By.tagName("h1")
+  val pageSubHeader: By        = By.tagName("h2")
   val tempPageHeader: By       = By.tagName("h3")
   val yesRadioId: By           = By.id("value")
   val noRadioId: By            = By.id("value-no")
@@ -59,10 +60,6 @@ trait BasePage extends BrowserDriver with Matchers with IdGenerators with PageOb
   def changeAccountLink(account: String): By       = By.id(s"change-account-$account")
   def removeAccountLink(account: String): By       = By.id(s"remove-account-$account")
 
-  private def fluentWait: Wait[WebDriver] = new FluentWait[WebDriver](Driver.instance)
-    .withTimeout(Duration.ofSeconds(15))
-    .pollingEvery(Duration.ofMillis(200))
-
   def waitUntilVisible(locator: By): Unit =
     fluentWait.until(ExpectedConditions.visibilityOfElementLocated(locator))
 
@@ -75,6 +72,10 @@ trait BasePage extends BrowserDriver with Matchers with IdGenerators with PageOb
     fluentWait.until(ExpectedConditions.refreshed(ExpectedConditions.visibilityOfElementLocated(locator)))
     getText(locator)
   }
+
+  private def fluentWait: Wait[WebDriver] = new FluentWait[WebDriver](Driver.instance)
+    .withTimeout(Duration.ofSeconds(15))
+    .pollingEvery(Duration.ofMillis(200))
 
   def clickOnBackLink(): Unit = {
     onPage()
@@ -104,8 +105,16 @@ trait BasePage extends BrowserDriver with Matchers with IdGenerators with PageOb
     this
   }
 
+  def onPageContaining(urlPart: String): this.type = {
+    fluentWait.until(ExpectedConditions.urlContains(urlPart))
+    this
+  }
+
   def checkH1(h1: String): Assertion =
     getText(pageHeader) should include(h1)
+
+  def checkH2(h2: String): Assertion =
+    getText(pageSubHeader) should include(h2)
 
   def checkH3(h3: String): Assertion =
     getText(tempPageHeader) should include(h3)
@@ -113,12 +122,6 @@ trait BasePage extends BrowserDriver with Matchers with IdGenerators with PageOb
   def selectNoAndContinueFromChange(): Unit = {
     checkChangeDynamicPage()
     click(noRadioId)
-    click(submitButtonId)
-  }
-
-  def selectYesAndContinueFromChange(): Unit = {
-    checkChangeDynamicPage()
-    click(yesRadioId)
     click(submitButtonId)
   }
 
@@ -131,22 +134,14 @@ trait BasePage extends BrowserDriver with Matchers with IdGenerators with PageOb
     this
   }
 
-  def onPageContaining(urlPart: String): this.type = {
-    fluentWait.until(ExpectedConditions.urlContains(urlPart))
-    this
+  def selectYesAndContinueFromChange(): Unit = {
+    checkChangeDynamicPage()
+    click(yesRadioId)
+    click(submitButtonId)
   }
 
   def isElementPresent(locator: By): Boolean =
     !Driver.instance.findElements(locator).isEmpty
-
-  def selectCountry(countryName: String): Unit =
-    selectFromAutocomplete("country-select", countryName)
-
-  def selectFromAutocomplete(selectId: String, visibleText: String): Unit = {
-    val js = Driver.instance.asInstanceOf[JavascriptExecutor]
-    js.executeScript(s"document.getElementById('$selectId').style.display = 'block';")
-    new Select(Driver.instance.findElement(By.id(selectId))).selectByVisibleText(visibleText)
-  }
 
   def selectCurrency(): Unit =
     selectFromAutocomplete("currency-select", TestData.currencyGbp)
@@ -173,6 +168,20 @@ trait BasePage extends BrowserDriver with Matchers with IdGenerators with PageOb
     click(submitButtonId)
   }
 
+  def selectCountry(countryName: String): Unit =
+    selectFromAutocomplete("country-select", countryName)
+
+  def selectFromAutocomplete(selectId: String, visibleText: String): Unit = {
+    val js = Driver.instance.asInstanceOf[JavascriptExecutor]
+    js.executeScript(s"document.getElementById('$selectId').style.display = 'block';")
+    new Select(Driver.instance.findElement(By.id(selectId))).selectByVisibleText(visibleText)
+  }
+
+  def onPage(url: String = this.pageUrl): this.type = {
+    fluentWait.until(ExpectedConditions.urlToBe(url))
+    this
+  }
+
   def enterAddressUK(): Unit = {
     onPage(pageUrl)
     sendKeys(addressLineOne, "42 Test Street")
@@ -184,9 +193,5 @@ trait BasePage extends BrowserDriver with Matchers with IdGenerators with PageOb
     click(submitButtonId)
   }
 
-  def onPage(url: String = this.pageUrl): this.type = {
-    fluentWait.until(ExpectedConditions.urlToBe(url))
-    this
-  }
   case class PageNotFoundException(message: String) extends Exception(message)
 }

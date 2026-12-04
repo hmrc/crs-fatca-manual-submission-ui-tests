@@ -18,6 +18,7 @@ package uk.gov.hmrc.ui.specs.manual
 
 import uk.gov.hmrc.ui.pages.*
 import uk.gov.hmrc.ui.pages.manual.*
+import uk.gov.hmrc.ui.pages.manual.ManualSendAReportIndexPage.StatusType.CpSoStatus
 import uk.gov.hmrc.ui.pages.manual.accountholder.*
 import uk.gov.hmrc.ui.pages.manual.controllingpersonandsubstantialowners.*
 import uk.gov.hmrc.ui.specs.BaseSpec
@@ -159,7 +160,7 @@ class CpSoManualSpec extends BaseSpec with ManualJourneyHelper {
       CpSoSectionCompletedPage.selectYesAndContinue()
 
       Then("They are back on the task list and the CP/SO row shows Completed")
-      ManualSendAReportIndexPage.checkCpSoStatus("Completed")
+      ManualSendAReportIndexPage.checkStatus(CpSoStatus, "Completed")
 
       When("They go back to the list, remove the substantial owner and select Yes")
       CpSoListPage.goToPage()
@@ -175,7 +176,7 @@ class CpSoManualSpec extends BaseSpec with ManualJourneyHelper {
       AccountHolderAccountPage.goToTaskList()
 
       Then("The substantial owners row shows <status>")
-      ManualSendAReportIndexPage.checkCpSoStatus("Completed")
+      ManualSendAReportIndexPage.checkStatus(CpSoStatus, "Completed")
     }
 
     Scenario(
@@ -289,7 +290,7 @@ class CpSoManualSpec extends BaseSpec with ManualJourneyHelper {
       CpSoSectionCompletedPage.selectYesAndContinue()
 
       Then("They are back on the task list and the CP/SO row shows Completed")
-      ManualSendAReportIndexPage.checkCpSoStatus("Completed")
+      ManualSendAReportIndexPage.checkStatus(CpSoStatus, "Completed")
     }
 
     Scenario(
@@ -421,7 +422,7 @@ class CpSoManualSpec extends BaseSpec with ManualJourneyHelper {
       CpSoSectionCompletedPage.selectYesAndContinue()
 
       Then("They are back on the task list and the CP/SO row shows Completed")
-      ManualSendAReportIndexPage.checkCpSoStatus("Completed")
+      ManualSendAReportIndexPage.checkStatus(CpSoStatus, "Completed")
 
       When("They go back to the list, remove the controlling person and select Yes")
       CpSoListPage.goToPage()
@@ -440,7 +441,7 @@ class CpSoManualSpec extends BaseSpec with ManualJourneyHelper {
       CpSoListPage.clickBackToSendAReport()
 
       Then("They are on the task list and the controlling persons row shows Incomplete")
-      ManualSendAReportIndexPage.checkCpSoStatus("Incomplete")
+      ManualSendAReportIndexPage.checkStatus(CpSoStatus, "Incomplete")
     }
 
     Scenario(

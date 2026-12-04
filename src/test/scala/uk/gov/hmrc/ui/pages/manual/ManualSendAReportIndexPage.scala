@@ -17,17 +17,26 @@
 package uk.gov.hmrc.ui.pages.manual
 
 import org.openqa.selenium.By
+import org.scalactic.Prettifier.default
 import uk.gov.hmrc.ui.pages.BasePage
 
 object ManualSendAReportIndexPage extends BasePage {
 
   override val pageUrl: String = baseUrlManualSub + "/manual/send-a-report"
 
-  val sponsorDetailsLink: By = By.cssSelector("a[href*='sponsor/have-sponsor']")
-  val accountsLink: By       = By.cssSelector("a[href*='account/have-number']")
-  val filerCategoryLink: By  = By.cssSelector("a[href*='filer-category/sponsor']")
+  val sponsorDetailsLink: By     = By.cssSelector("a[href*='sponsor/have-sponsor']")
+  val accountsLink: By           = By.cssSelector("a[href*='account/have-number']")
+  val accountHoldersLink: By     = By.cssSelector("a[href*='account-holder/account']")
+  val filerCategoryLink: By      = By.cssSelector("a[href*='filer-category/sponsor']")
+  val reportingFiDetailsLink: By = By.cssSelector("a[href*='reporting-financial-institution']")
+  val substantialOwnersLink: By  = By.cssSelector("a[href*='cp-so/check-cpso-add-or-allowed']")
+  val cpSoStatus: By             = By.id("accounts-information-3-status")
 
-  val cpSoStatus: By = By.id("accounts-information-3-status")
+  def checkNilReportPage(): this.type = {
+    onPage(pageUrl)
+    checkH1("Send a CRS nil report for Third FI for 2025")
+    this
+  }
 
   def clickSponsorDetails(): this.type = {
     onPage(pageUrl)
@@ -41,19 +50,74 @@ object ManualSendAReportIndexPage extends BasePage {
     this
   }
 
+  def clickAccountHolders(): this.type = {
+    onPage(pageUrl)
+    click(accountHoldersLink)
+    this
+  }
+
   def clickFilerCategory(): this.type = {
     onPage(pageUrl)
     click(filerCategoryLink)
     this
   }
 
-  def checkCpSoStatus(expected: String): this.type = {
+  /*def checkCpSoStatus(expected: String): this.type = {
     onPage(pageUrl)
     getText(cpSoStatus) should include(expected)
     this
+  }*/
+
+  def checkStatus(statusType: StatusType, expected: String): this.type = {
+    onPageContaining("/manual/send-a-report")
+    val actual = getText(statusType.locator).trim
+    assert(
+      actual.equalsIgnoreCase(expected.trim),
+      s"Expected the ${statusType.label} status '$expected' but found '$actual'"
+    )
+    this
   }
 
-  def checkPage(): this.type =
-    onPage(pageUrl)
+  sealed trait StatusType {
+    def label: String
+    def locator: By
+  }
 
+  object StatusType {
+    case object NilReportStatus extends StatusType {
+      val label       = "NilReport"
+      val locator: By = By.id("send-report-1-status")
+    }
+
+    case object ReportingFiDetailsStatus extends StatusType {
+      val label       = "ReportingFi"
+      val locator: By = By.id("financial-institution-1-status")
+    }
+
+    case object SponsorDetailsStatus extends StatusType {
+      val label       = "SponsorDetails"
+      val locator: By = By.id("sponsor-1-status")
+    }
+
+    case object FilerCategoryStatus extends StatusType {
+      val label       = "FilerCategory"
+      val locator: By = By.id("filer-category-1-status")
+    }
+
+    case object AccountsStatus extends StatusType {
+      val label       = "Account"
+      val locator: By = By.id("accounts-information-1-status")
+    }
+
+    case object AccountHoldersStatus extends StatusType {
+      val label       = "AccountHolders"
+      val locator: By = By.id("accounts-information-2-status")
+    }
+
+    case object CpSoStatus extends StatusType {
+      val label       = "CpSoType"
+      val locator: By = By.id("accounts-information-3-status")
+    }
+
+  }
 }
