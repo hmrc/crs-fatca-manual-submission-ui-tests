@@ -183,6 +183,7 @@ class AccountHolderManualSpec extends BaseSpec with ManualJourneyHelper {
       ManualSendAReportIndexPage.checkStatus(AccountsStatus, "Incomplete")
       ManualSendAReportIndexPage.checkStatus(AccountHoldersStatus, "Cannot start yet")
       ManualSendAReportIndexPage.checkStatus(CpSoStatus, "Cannot start yet")
+      ManualSendAReportIndexPage.checkStatus(SendReportStatus, "Cannot start yet")
 
       When("They open the Account task from the task list")
       ManualSendAReportIndexPage.clickAccounts()

@@ -119,5 +119,10 @@ object ManualSendAReportIndexPage extends BasePage {
       val locator: By = By.id("accounts-information-3-status")
     }
 
+    case object SendReportStatus extends StatusType {
+      val label       = "sendReport"
+      val locator: By = By.id("send-report-1-status")
+    }
+
   }
 }
