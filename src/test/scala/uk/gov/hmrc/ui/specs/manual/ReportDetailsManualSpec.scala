@@ -23,7 +23,7 @@ import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.*
 import uk.gov.hmrc.ui.utils.TestData
 
-class ReportDetailsManualSpec extends BaseSpec {
+class ReportDetailsManualSpec extends BaseSpec with ManualJourneyHelper {
 
   Feature("CRS/FATCA Manual - Report details") {
 

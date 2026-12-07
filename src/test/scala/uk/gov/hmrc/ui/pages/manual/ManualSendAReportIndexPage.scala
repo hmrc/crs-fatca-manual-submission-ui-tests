@@ -24,13 +24,14 @@ object ManualSendAReportIndexPage extends BasePage {
 
   override val pageUrl: String = baseUrlManualSub + "/manual/send-a-report"
 
-  val sponsorDetailsLink: By     = By.cssSelector("a[href*='sponsor/have-sponsor']")
-  val accountsLink: By           = By.cssSelector("a[href*='account/have-number']")
-  val accountHoldersLink: By     = By.cssSelector("a[href*='account-holder/account']")
-  val filerCategoryLink: By      = By.cssSelector("a[href*='filer-category/sponsor']")
-  val reportingFiDetailsLink: By = By.cssSelector("a[href*='reporting-financial-institution']")
-  val substantialOwnersLink: By  = By.cssSelector("a[href*='cp-so/check-cpso-add-or-allowed']")
-  val cpSoStatus: By             = By.id("accounts-information-3-status")
+  val sponsorDetailsLink: By       = By.cssSelector("a[href*='sponsor/have-sponsor']")
+  val accountsLink: By             = By.cssSelector("a[href*='account/have-number']")
+  val accountHoldersLink: By       = By.cssSelector("a[href*='account-holder/account']")
+  val manualAccountHoldersLink: By = By.cssSelector("a[href*='manual/account-holders']")
+  val filerCategoryLink: By        = By.cssSelector("a[href*='filer-category/sponsor']")
+  val reportingFiDetailsLink: By   = By.cssSelector("a[href*='reporting-financial-institution']")
+  val substantialOwnersLink: By    = By.cssSelector("a[href*='cp-so/check-cpso-add-or-allowed']")
+  val cpSoStatus: By               = By.id("accounts-information-3-status")
 
   def checkNilReportPage(): this.type = {
     onPage(pageUrl)
@@ -50,6 +51,12 @@ object ManualSendAReportIndexPage extends BasePage {
     this
   }
 
+  def clickManualAccountHoldersLink(): this.type = {
+    onPage(pageUrl)
+    click(manualAccountHoldersLink)
+    this
+  }
+
   def clickAccountHolders(): this.type = {
     onPage(pageUrl)
     click(accountHoldersLink)
@@ -61,12 +68,6 @@ object ManualSendAReportIndexPage extends BasePage {
     click(filerCategoryLink)
     this
   }
-
-  /*def checkCpSoStatus(expected: String): this.type = {
-    onPage(pageUrl)
-    getText(cpSoStatus) should include(expected)
-    this
-  }*/
 
   def checkStatus(statusType: StatusType, expected: String): this.type = {
     onPageContaining("/manual/send-a-report")

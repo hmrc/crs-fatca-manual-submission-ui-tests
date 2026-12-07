@@ -196,11 +196,6 @@ class AccountHolderManualSpec extends BaseSpec with ManualJourneyHelper {
       ManualSendAReportIndexPage.checkStatus(AccountsStatus, "Completed")
       ManualSendAReportIndexPage.checkStatus(AccountHoldersStatus, "Incomplete")
 
-      /** TODO: after the account journey the user lands on /manual/accounts, which asks "Do you need to add another
-        * account?". Select No and continue from there. Until that page is built, No goes to the Under construction
-        * page. For now the scenario goes back to the task list and opens Account holders instead.
-        */
-
       When("They open Account holders and select the account")
       ManualSendAReportIndexPage.clickAccountHolders()
       AccountHolderAccountPage.checkAccountsListed()
@@ -433,7 +428,18 @@ class AccountHolderManualSpec extends BaseSpec with ManualJourneyHelper {
       AccountHoldersPage.checkNoBanner()
       AccountHoldersPage.checkHeading(1)
 
-      When("They select Remove again, select Yes and continue")
+      And("They don't want to add any other account and complete the account holders section")
+      AccountHoldersPage.selectNoAndContinue()
+      AccountHoldersSectionCompletedPage.selectYesAndContinue()
+
+      Then("Check the status of Account holders and Substantial owner")
+      ManualSendAReportIndexPage.checkStatus(AccountHoldersStatus, "Completed")
+      ManualSendAReportIndexPage.checkStatus(CpSoStatus, "Not required")
+
+      When("They select Account holder link")
+      ManualSendAReportIndexPage.clickManualAccountHoldersLink()
+
+      And("They select Remove again, select Yes and continue")
       AccountHoldersPage.clickRemove()
       AccountHolderRemovePage.selectYesAndContinue()
 
@@ -471,11 +477,6 @@ class AccountHolderManualSpec extends BaseSpec with ManualJourneyHelper {
       ManualSendAReportIndexPage.clickAccountHolders()
       AccountHolderAccountPage.checkAccountsListed()
       AccountHolderAccountPage.selectFirstAccountAndContinue()
-
-      /** TODO: after the account journey the user lands on /manual/accounts, which asks "Do you need to add another
-        * account?". Select No and continue from there. Until that page is built, No goes to the Under construction
-        * page. For now the scenario goes back to the task list and opens Account holders instead.
-        */
 
       Then("They are on the individual or organisation page")
       AccountHolderIndividualOrOrganisationPage.checkPage()
@@ -591,43 +592,6 @@ class AccountHolderManualSpec extends BaseSpec with ManualJourneyHelper {
       Then("They will navigate back to send a report page with Account holders as Complete")
       ManualSendAReportIndexPage.checkStatus(AccountHoldersStatus, "Completed")
     }
-
-    /*Scenario(
-      "Account Holder - Account Holders link with no accounts shows the accounts held page - CRS",
-      ManualSubmissionTests,
-      SoloTests
-    ) {
-      Given("The user has reached the manual task list as CRS and has not added any accounts")
-      journeyToYourFis()
-      selectTheSuitableFI("FirstFI")
-      navigateToTaskList("CRS")
-
-      When("They select the Account holders link")
-      AccountHolderAccountPage.clickAccountHolders()
-
-      Then("They see the accounts held page with only the back to send a report link")
-      AccountHolderAccountPage.checkNoAccountsState("CRS")
-    }*/
-
-    /* Scenario(
-      "Account Holder - back to send a report link returns to the task list when no accounts - FATCA",
-      ManualSubmissionTests,
-      SoloTests
-    ) {
-      Given("The user has reached the manual task list as FATCA and has not added any accounts")
-      journeyToYourFis()
-      selectTheSuitableFI("FourthFI")
-      navigateToTaskList("FATCA")
-
-      When("They select the Account holders link")
-      AccountHolderAccountPage.clickAccountHolders()
-
-      Then("They see the accounts held page with FATCA wording on the back link")
-      AccountHolderAccountPage.checkNoAccountsState("FATCA")
-
-      When("They select the back to send a report link")
-      AccountHolderAccountPage.clickBackToSendAReport()
-    }*/
 
     Scenario(
       "Account Holder - one account without an account holder shows the missing account text, Incomplete tag and back link - CRS",
