@@ -40,6 +40,11 @@ object TypeOfReportPage extends BasePage {
       s"What type of report would you like to send for ${TestData.firstFi} for ${TestData.reportingYear}?"
     )
 
+  def checkLegendForThirdFI(): Assertion =
+    getText(legend) should include(
+      s"What type of report would you like to send for ${TestData.thirdFi} for ${TestData.reportingYear}?"
+    )
+
   def selectReportWithInformationAndContinue(): this.type = {
     onPage(pageUrl)
     click(reportWithInformationRadio)

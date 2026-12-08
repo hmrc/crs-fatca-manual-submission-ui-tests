@@ -33,9 +33,9 @@ object ReportCheckAnswersPage extends BasePage {
   val warningLine1 = "You will not be able to change these details after creating the draft."
   val warningLine2 = "To use different details later, you must create a new draft."
 
-  def checkPage(): this.type = {
+  def checkPage(FI: String): this.type = {
     checkDynamicPage()
-    checkH1(s"Check your report details for ${TestData.firstFi}")
+    checkH1(s"Check your report details for $FI")
     this
   }
 
