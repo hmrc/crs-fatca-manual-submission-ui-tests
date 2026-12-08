@@ -72,11 +72,6 @@ class AccountHolderManualSpec extends BaseSpec with ManualJourneyHelper {
       And("They complete the accounts journey (number route) from the have number page")
       AccountHolderJourneyHelper.completeAccountByNumberCrs()
 
-      /** TODO: after the account journey the user lands on /manual/accounts, which asks "Do you need to add another
-        * account?". Select No and continue from there. Until that page is built, No goes to the Under construction
-        * page. For now the scenario goes back to the task list and opens Account holders instead.
-        */
-
       And("They open Account holders and select the account")
       AccountHolderJourneyHelper.openAccountHoldersAndSelectFirstAccount()
 
@@ -342,11 +337,6 @@ class AccountHolderManualSpec extends BaseSpec with ManualJourneyHelper {
       ManualSendAReportIndexPage.clickAccountHolders()
       AccountHolderAccountPage.checkAccountsListed()
       AccountHolderAccountPage.selectFirstAccountAndContinue()
-
-      /** TODO: after the account journey the user lands on /manual/accounts, which asks "Do you need to add another
-        * account?". Select No and continue from there. Until that page is built, No goes to the Under construction
-        * page. For now the scenario goes back to the task list and opens Account holders instead.
-        */
 
       Then("They are on the individual or organisation page")
       AccountHolderIndividualOrOrganisationPage.checkPage()
