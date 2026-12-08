@@ -18,7 +18,7 @@ package uk.gov.hmrc.ui.specs.manual
 
 import uk.gov.hmrc.ui.pages.*
 import uk.gov.hmrc.ui.pages.manual.*
-import uk.gov.hmrc.ui.pages.manual.ManualSendAReportIndexPage.StatusType.NilReportStatus
+import uk.gov.hmrc.ui.pages.manual.ManualSendAReportIndexPage.StatusType.*
 import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.*
 import uk.gov.hmrc.ui.utils.TestData
@@ -106,7 +106,7 @@ class ReportDetailsManualSpec extends BaseSpec with ManualJourneyHelper {
     And("The legend shows the correct FI name and year")
     TypeOfReportPage.checkLegendForThirdFI()
 
-    And("They select a report with information and continue")
+    And("They select a nil report with no reportable information and continue")
     TypeOfReportPage.selectNilReportAndContinue()
 
     Then("They are on the check your report details page for the FI")
@@ -127,5 +127,36 @@ class ReportDetailsManualSpec extends BaseSpec with ManualJourneyHelper {
     And("They can check the status of the Nil report")
     ManualSendAReportIndexPage.checkNilReportPage()
     ManualSendAReportIndexPage.checkStatus(NilReportStatus, "Incomplete")
+  }
+
+  Scenario(
+    "Report details - complete journey (FATCA, Nil report)",
+    ManualSubmissionTests,
+    SoloTests
+  ) {
+    Given("The user logs in as a standard User and sending FATCA nil report")
+    journeyToYourFis()
+    selectTheSuitableFI("FourthFI")
+    ManageReportsPage.clickFillInOnlineManualReport()
+    CrsOrFatcaPage.selectReportType("FATCA")
+    ReportingDetailsYearPage.enterYearAndContinue()
+
+    When("They select a nil report with no reportable information and continue")
+    TypeOfReportPage.selectNilReportAndContinue()
+    ReportCheckAnswersPage.checkPage(TestData.fourthFi)
+
+    And("They continue to create draft")
+    ReportCheckAnswersPage.checkButtonText()
+    ReportCheckAnswersPage.clickCreateDraft()
+
+    Then("They are on the manual send a report task list page")
+    ManualSendAReportIndexPage.checkDynamicPage()
+
+    And("They can check the status of the Nil report")
+    ManualSendAReportIndexPage.checkStatus(ReportingFiDetailsStatus, "Incomplete")
+    ManualSendAReportIndexPage.checkStatus(SponsorDetailsStatus, "Incomplete")
+    ManualSendAReportIndexPage.checkStatus(FilerCategoryStatus, "Cannot start yet")
+    ManualSendAReportIndexPage.checkStatus(SendReportStatus, "Cannot start yet")
+
   }
 }
