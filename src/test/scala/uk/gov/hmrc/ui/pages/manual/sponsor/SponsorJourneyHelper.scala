@@ -18,6 +18,8 @@ package uk.gov.hmrc.ui.pages.manual.sponsor
 
 import uk.gov.hmrc.ui.pages.*
 import uk.gov.hmrc.ui.pages.manual.*
+import uk.gov.hmrc.ui.pages.manual.filercategory.{CheckAnswersPage, SponsorPage}
+import uk.gov.hmrc.ui.utils.TestData
 
 trait SponsorJourneyHelper extends ManualJourneyHelper {
 
@@ -31,5 +33,28 @@ trait SponsorJourneyHelper extends ManualJourneyHelper {
     SponsorGiinPage.checkLabelForSponsor()
     SponsorGiinPage.enterGiinAndContinue()
     SponsorWhereBasedPage.checkPage()
+  }
+
+  def completeTheSponsorJourney(): Unit = {
+    ManualSendAReportIndexPage.clickSponsorDetails()
+    HaveASponsorPage.selectYesAndContinue()
+    SponsorNamePage.enterSponsorNameAndContinue()
+    SponsorGiinPage.checkLabelForSponsor()
+    SponsorGiinPage.enterGiinAndContinue()
+    SponsorWhereBasedPage.checkPage()
+    SponsorWhereBasedPage.selectYesAndContinue()
+    SponsorUkPostcodePage.enterPostcodeAndFindAddress(TestData.postcodeMultipleAddressEnv)
+    SponsorSelectAddressPage.selectFirstAddressAndContinue()
+    ResidentForTaxPage.addResidentCountryForTax()
+    TaxResidentCountriesPage.selectNoAndContinue()
+    SponsorCheckAnswersPage.continueFromCheckAnswers()
+
+  }
+
+  def completeFilerCategoryJourney(): Unit = {
+    ManualSendAReportIndexPage.clickFilerCategory()
+    SponsorPage.selectSponsorFilerType("foreignFI")
+    CheckAnswersPage.submitPage()
+
   }
 }

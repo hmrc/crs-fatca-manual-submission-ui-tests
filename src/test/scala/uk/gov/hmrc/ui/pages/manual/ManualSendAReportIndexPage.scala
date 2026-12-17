@@ -30,7 +30,8 @@ object ManualSendAReportIndexPage extends BasePage {
   val manualAccountHoldersLink: By = By.cssSelector("a[href*='manual/account-holders']")
   val filerCategoryLink: By        = By.cssSelector("a[href*='filer-category/sponsor']")
   val reportingFiDetailsLink: By   = By.cssSelector("a[href*='reporting-financial-institution']")
-  val substantialOwnersLink: By    = By.cssSelector("a[href*='cp-so/check-cpso-add-or-allowed']")
+  val sendTheReportLink: By        = By.cssSelector("a[href*='manual/send-your-report']")
+  val cpOrSoLink: By               = By.cssSelector("a[href*='cp-so/check-cpso-add-or-allowed']")
   val cpSoStatus: By               = By.id("accounts-information-3-status")
 
   def checkNilReportPage(): this.type = {
@@ -63,9 +64,27 @@ object ManualSendAReportIndexPage extends BasePage {
     this
   }
 
+  def clickReportingFIDetails(): this.type = {
+    onPage(pageUrl)
+    click(reportingFiDetailsLink)
+    this
+  }
+
   def clickFilerCategory(): this.type = {
     onPage(pageUrl)
     click(filerCategoryLink)
+    this
+  }
+
+  def clickCpOrSoLink(): this.type = {
+    onPage(pageUrl)
+    click(cpOrSoLink)
+    this
+  }
+
+  def clickSendTheReportLink(): this.type = {
+    onPage(pageUrl)
+    click(sendTheReportLink)
     this
   }
 
