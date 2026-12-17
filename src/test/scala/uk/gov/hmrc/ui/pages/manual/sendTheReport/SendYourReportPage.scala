@@ -27,4 +27,10 @@ object SendYourReportPage extends BasePage {
     checkH1("Send your report")
     this
   }
+
+  def checkPageForNilReport(): this.type = {
+    onPage(pageUrl)
+    checkH1("Send your nil report")
+    this
+  }
 }

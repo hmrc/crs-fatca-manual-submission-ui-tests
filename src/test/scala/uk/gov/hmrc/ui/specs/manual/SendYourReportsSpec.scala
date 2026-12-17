@@ -17,12 +17,12 @@
 package uk.gov.hmrc.ui.specs.manual
 
 import uk.gov.hmrc.ui.pages.ManageReportsPage
+import uk.gov.hmrc.ui.pages.manual.*
 import uk.gov.hmrc.ui.pages.manual.ManualSendAReportIndexPage.StatusType.*
 import uk.gov.hmrc.ui.pages.manual.accountholder.AccountHolderJourneyHelper
 import uk.gov.hmrc.ui.pages.manual.controllingpersonandsubstantialowners.SendYourReportJourneyHelper
 import uk.gov.hmrc.ui.pages.manual.sendTheReport.SendYourReportPage
 import uk.gov.hmrc.ui.pages.manual.sponsor.SponsorJourneyHelper
-import uk.gov.hmrc.ui.pages.manual.*
 import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.{ManualSubmissionTests, SoloTests}
 import uk.gov.hmrc.ui.utils.TestData
@@ -156,7 +156,7 @@ class SendYourReportsSpec extends BaseSpec with SponsorJourneyHelper {
       ManualSendAReportIndexPage.clickSendTheReportLink()
 
       Then("They reach Send your report page")
-      SendYourReportPage.checkPage()
+      SendYourReportPage.checkPageForNilReport()
 
       When("They click Confirm and send")
       SendYourReportPage.submitPage()
