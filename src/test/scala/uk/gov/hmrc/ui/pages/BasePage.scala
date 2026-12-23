@@ -63,19 +63,10 @@ trait BasePage extends BrowserDriver with Matchers with IdGenerators with PageOb
   def waitUntilVisible(locator: By): Unit =
     fluentWait.until(ExpectedConditions.visibilityOfElementLocated(locator))
 
-  def waitWith(timeoutSeconds: Int): FluentWait[WebDriver] =
-    new FluentWait[WebDriver](Driver.instance)
-      .withTimeout(Duration.ofSeconds(timeoutSeconds))
-      .pollingEvery(Duration.ofMillis(200))
-
   def waitForStableText(locator: By): String = {
     fluentWait.until(ExpectedConditions.refreshed(ExpectedConditions.visibilityOfElementLocated(locator)))
     getText(locator)
   }
-
-  private def fluentWait: Wait[WebDriver] = new FluentWait[WebDriver](Driver.instance)
-    .withTimeout(Duration.ofSeconds(15))
-    .pollingEvery(Duration.ofMillis(200))
 
   def clickOnBackLink(): Unit = {
     onPage()
@@ -85,18 +76,23 @@ trait BasePage extends BrowserDriver with Matchers with IdGenerators with PageOb
   def submitPage(): this.type = {
     onPage(pageUrl)
     click(submitButtonId)
+    waitForSpinnerCycle(30)
     this
   }
+
+  def waitForSpinnerCycle(timeoutSeconds: Int = 30): Unit = {
+    val spinner = By.cssSelector("svg.ccms-loader")
+    waitWith(timeoutSeconds).until(ExpectedConditions.invisibilityOfElementLocated(spinner))
+  }
+
+  def waitWith(timeoutSeconds: Int): FluentWait[WebDriver] =
+    new FluentWait[WebDriver](Driver.instance)
+      .withTimeout(Duration.ofSeconds(timeoutSeconds))
+      .pollingEvery(Duration.ofMillis(200))
 
   def selectYesAndContinue(): Unit = {
     checkDynamicPage()
     click(yesRadioId)
-    click(submitButtonId)
-  }
-
-  def selectNoAndContinue(): Unit = {
-    checkDynamicPage()
-    click(noRadioId)
     click(submitButtonId)
   }
 
@@ -108,6 +104,16 @@ trait BasePage extends BrowserDriver with Matchers with IdGenerators with PageOb
   def onPageContaining(urlPart: String): this.type = {
     fluentWait.until(ExpectedConditions.urlContains(urlPart))
     this
+  }
+
+  private def fluentWait: Wait[WebDriver] = new FluentWait[WebDriver](Driver.instance)
+    .withTimeout(Duration.ofSeconds(15))
+    .pollingEvery(Duration.ofMillis(200))
+
+  def selectNoAndContinue(): Unit = {
+    checkDynamicPage()
+    click(noRadioId)
+    click(submitButtonId)
   }
 
   def checkH1(h1: String): Assertion =
@@ -168,6 +174,17 @@ trait BasePage extends BrowserDriver with Matchers with IdGenerators with PageOb
     click(submitButtonId)
   }
 
+  def enterAddressUK(): Unit = {
+    onPage(pageUrl)
+    sendKeys(addressLineOne, "42 Test Street")
+    sendKeys(addressLineTwo, "Test Town")
+    sendKeys(city, "Test City")
+    sendKeys(region, "Test Region")
+    sendKeys(postcode, "TE57 1PC")
+    selectCountry("United Kingdom")
+    click(submitButtonId)
+  }
+
   def selectCountry(countryName: String): Unit =
     selectFromAutocomplete("country-select", countryName)
 
@@ -180,17 +197,6 @@ trait BasePage extends BrowserDriver with Matchers with IdGenerators with PageOb
   def onPage(url: String = this.pageUrl): this.type = {
     fluentWait.until(ExpectedConditions.urlToBe(url))
     this
-  }
-
-  def enterAddressUK(): Unit = {
-    onPage(pageUrl)
-    sendKeys(addressLineOne, "42 Test Street")
-    sendKeys(addressLineTwo, "Test Town")
-    sendKeys(city, "Test City")
-    sendKeys(region, "Test Region")
-    sendKeys(postcode, "TE57 1PC")
-    selectCountry("United Kingdom")
-    click(submitButtonId)
   }
 
   case class PageNotFoundException(message: String) extends Exception(message)
