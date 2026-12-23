@@ -21,7 +21,7 @@ import uk.gov.hmrc.ui.pages.manual.*
 import uk.gov.hmrc.ui.pages.manual.ManualSendAReportIndexPage.StatusType.*
 import uk.gov.hmrc.ui.pages.manual.accountholder.AccountHolderJourneyHelper
 import uk.gov.hmrc.ui.pages.manual.controllingpersonandsubstantialowners.SendYourReportJourneyHelper
-import uk.gov.hmrc.ui.pages.manual.sendTheReport.SendYourReportPage
+import uk.gov.hmrc.ui.pages.manual.sendTheReport.{ReportSentPage, SendYourReportPage}
 import uk.gov.hmrc.ui.pages.manual.sponsor.SponsorJourneyHelper
 import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.{ManualSubmissionTests, SoloTests}
@@ -70,6 +70,10 @@ class SendYourReportsSpec extends BaseSpec with SponsorJourneyHelper {
 
       When("They click Confirm and send")
       SendYourReportPage.submitPage()
+
+      Then("The user lands on report sent successfully page")
+      ReportSentPage.checkPage()
+      ReportSentPage.checkThePageContent
 
     }
 
@@ -120,6 +124,10 @@ class SendYourReportsSpec extends BaseSpec with SponsorJourneyHelper {
       When("They click Confirm and send")
       SendYourReportPage.submitPage()
 
+      Then("The user lands on report sent successfully page")
+      ReportSentPage.checkPage()
+      ReportSentPage.checkThePageContent
+
     }
 
     Scenario("Send your report - FATCA - Nil report (end-to-end)", ManualSubmissionTests, SoloTests) {
@@ -160,6 +168,10 @@ class SendYourReportsSpec extends BaseSpec with SponsorJourneyHelper {
 
       When("They click Confirm and send")
       SendYourReportPage.submitPage()
+
+      Then("The user lands on report sent successfully page")
+      ReportSentPage.checkPage()
+      ReportSentPage.checkThePageContent
 
     }
   }
